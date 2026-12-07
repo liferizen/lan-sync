@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>lan-sync</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">lan-sync</div>
+    <div class="meta">
+      <span id="tcpInfo">TCP: -</span>
+      <span id="pinInfo">PIN: -</span>
+    </div>
+    <button id="refreshBtn">Обновить</button>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <div class="card-h">Загрузка файла в узел</div>
+      <div class="drop" id="dropZone">
+        <input type="file" id="fileInput" multiple>
+        <button id="uploadBtn" class="primary">Отправить</button>
+        <span id="upStatus"></span>
+      </div>
+      <div class="card-h" style="margin-top:14px">Файлы в синхронизируемой папке</div>
+      <table>
+        <thead><tr><th>Файл</th><th>Размер</th><th>Чанки</th><th>Blake2b</th></tr></thead>
+        <tbody id="filesBody"></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <div class="card-h">Журнал синхронизаций (SQLite)</div>
+      <table>
+        <thead><tr><th>Режим</th><th>Узел</th><th>Файлов</th><th>Сеть</th><th>Дедуп</th><th>Время</th></tr></thead>
+        <tbody id="eventsBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
